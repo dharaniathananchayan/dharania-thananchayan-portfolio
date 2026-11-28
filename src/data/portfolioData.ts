@@ -246,6 +246,28 @@ export const experiences: ExperienceItem[] = [
 
 export const certifications: CertificationItem[] = [
   {
+    id: "cert-iabac-ai-expert",
+    title: "Certified Artificial Intelligence Expert",
+    issuer: "IABAC® (International Association of Business Analytics Certification)",
+    tag: "Certification",
+    date: "Nov 2026",
+    credentialId: "IAB1120180850",
+    credentialUrl: "/certificates/certified-ai-expert-iabac.pdf",
+    description: "Awarded international professional certification as a Certified Artificial Intelligence Expert by IABAC (Credential ID: IAB1120180850), validating advanced competencies across deep learning, neural network engineering, computer vision, and scalable AI solutions.",
+    skills: ["Artificial Intelligence", "Deep Learning", "Machine Learning", "Neural Networks", "Computer Vision", "IABAC"]
+  },
+  {
+    id: "cert-iabac-data-science",
+    title: "Data Science Foundation",
+    issuer: "IABAC® (International Association of Business Analytics Certification)",
+    tag: "Certification",
+    date: "Nov 2026",
+    credentialId: "IAB1120180845",
+    credentialUrl: "/certificates/data-science-foundation-iabac.pdf",
+    description: "Successfully achieved the Data Science Foundation international credential accredited by IABAC (Credential ID: IAB1120180845), demonstrating rigorous mastery of predictive modeling, statistical learning, data wrangling, and exploratory analytics.",
+    skills: ["Data Science", "Predictive Modeling", "Statistical Analysis", "Data Analytics", "Machine Learning", "IABAC"]
+  },
+  {
     id: "cert-iit-kharagpur",
     title: "Hands-on Approach to Advanced AI for Real-World Applications (HAAI) ++",
     issuer: "IIT Kharagpur AI4ICPS | Hub Foundation & TCS iON",
