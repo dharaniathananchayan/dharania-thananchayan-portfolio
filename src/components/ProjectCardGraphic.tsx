@@ -1,12 +1,49 @@
 import React from 'react';
-import { Layers, Terminal, Activity, Sparkles, FileText, Cpu } from 'lucide-react';
+import { Layers, Terminal, Activity, Sparkles, FileText, Cpu, GitBranch } from 'lucide-react';
 
 interface GraphicProps {
-  type: 'analytics' | 'terminal' | 'flow' | 'charts' | 'voice' | 'nodes';
+  type: 'analytics' | 'terminal' | 'flow' | 'charts' | 'voice' | 'nodes' | 'agent';
 }
 
 export const ProjectCardGraphic: React.FC<GraphicProps> = ({ type }) => {
   switch (type) {
+    case 'agent':
+      // AtlasBiz AI – Autonomous Business Intelligence & Decision-Support Platform
+      return (
+        <div className="w-full h-44 bg-gradient-to-br from-[#0c141d] via-[#111c27] to-[#0b131b] p-3 rounded-xl border border-neutral-800 flex flex-col justify-between overflow-hidden relative text-white">
+          <div className="flex items-center justify-between text-[11px] font-mono">
+            <span className="flex items-center gap-1.5 text-amber-400">
+              <GitBranch className="w-3.5 h-3.5" />
+              AtlasBiz LangGraph Agent
+            </span>
+            <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 font-semibold">
+              DuckDB 1.0 + ML
+            </span>
+          </div>
+
+          <div className="bg-white/5 backdrop-blur-xs p-2.5 rounded-lg border border-white/10 space-y-2">
+            <div className="flex items-center justify-between text-[10px] font-mono">
+              <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-200 border border-amber-500/30">Planner</span>
+              <span className="text-neutral-500">&rarr;</span>
+              <span className="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-200 border border-sky-500/30">SQL Tool</span>
+              <span className="text-neutral-500">&rarr;</span>
+              <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-200 border border-emerald-500/30">Reflect</span>
+              <span className="text-neutral-500">&rarr;</span>
+              <span className="px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-200 border border-purple-500/30">Brief</span>
+            </div>
+            <div className="flex items-center justify-between text-[10px] text-neutral-300 font-mono">
+              <span>Forecast &bull; Churn &bull; What-If</span>
+              <span className="text-emerald-400 font-semibold">Health: 98/100</span>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between text-[10px] font-mono text-neutral-400 pt-1 border-t border-neutral-800">
+            <span>PDF &amp; Multi-Sheet Excel</span>
+            <span className="text-amber-400 font-bold">FastAPI + React 19</span>
+          </div>
+        </div>
+      );
+
     case 'flow':
       // ShopSense: AI-Powered Multi-Vendor E-Commerce & Retail Analytics Platform
       return (

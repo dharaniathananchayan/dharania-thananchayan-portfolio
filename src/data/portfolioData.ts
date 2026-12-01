@@ -8,7 +8,7 @@ export interface ProjectItem {
   tech: string[];
   githubUrl: string;
   liveUrl?: string;
-  imageType: 'analytics' | 'terminal' | 'flow' | 'charts' | 'voice' | 'nodes';
+  imageType: 'analytics' | 'terminal' | 'flow' | 'charts' | 'voice' | 'nodes' | 'agent';
   highlights: string[];
   architecture: string;
 }
@@ -330,6 +330,46 @@ export const certifications: CertificationItem[] = [
 ];
 
 export const projects: ProjectItem[] = [
+  {
+    id: "proj-atlasbiz",
+    title: "AtlasBiz AI – Autonomous Business Intelligence & Decision-Support Platform",
+    category: "AI / ML",
+    description: "Autonomous BI and decision-support platform featuring a LangGraph multi-step analytics agent, DuckDB SQL execution, built-in forecasting and churn ML models, and executive PDF/Excel reporting.",
+    metric: "LangGraph BI",
+    metricLabel: "DuckDB + ML Suite",
+    tech: [
+      "LangGraph",
+      "FastAPI",
+      "DuckDB",
+      "React 19",
+      "Python 3.10+",
+      "LangChain",
+      "Ollama",
+      "Pydantic v2",
+      "SQLite",
+      "Pandas",
+      "NumPy",
+      "SciPy",
+      "Scikit-Learn",
+      "Statsmodels",
+      "XGBoost",
+      "Tailwind CSS",
+      "ReportLab",
+      "OpenPyXL",
+      "Docker",
+      "Pytest"
+    ],
+    githubUrl: "https://github.com/dharaniathananchayan/atlasbiz",
+    liveUrl: "https://atlasbiz-ten.vercel.app/",
+    imageType: "agent",
+    highlights: [
+      "Autonomous Multi-Step LangGraph Analytics Agent: Executes a structured Planner → Tool Executor → Reflector → Synthesizer workflow directly over uploaded CSV, Excel, and JSON datasets—translating natural-language business questions into validated read-only DuckDB SQL queries, KPI breakdowns, dimension growth rankings, and automated drill-downs whenever anomalies or variance drivers are detected.",
+      "End-to-End Data Profiling & Predictive Decision Intelligence: Automatically infers business semantics (dates, revenue, profit, COGS, categories, regions, customer IDs) with a 0–100 Data Quality Health Score and one-click cleaning, backed by built-in ML modules for Holt-Winters time-series forecasting with 95% confidence intervals, K-Means RFM customer segmentation, Random Forest churn prediction with feature importance, inventory safety-stock sizing, and a real-time What-If financial simulator.",
+      "Isolated Workspaces, Persistent Threads & Executive Exports: Delivers multi-user authentication (PBKDF2-SHA256 & Bearer Tokens) with isolated dataset and investigation workspaces persisted in SQLite across sessions, paired with rich Markdown and interactive SVG chart rendering plus one-click generation of boardroom-ready PDF (ReportLab) and multi-sheet Excel (OpenPyXL) reports.",
+      "Production Infrastructure & Testing: Engineered with FastAPI 0.110+, Uvicorn, Vite 8, Docker & Docker Compose, Vercel deployment, Oxlint, and an automated Pytest & Pytest-Asyncio test suite."
+    ],
+    architecture: "FastAPI 0.110+ (Python 3.10+, Uvicorn, Pydantic v2) backend running a LangGraph autonomous state machine (Planner → Tool Executor → Reflector → Synthesizer) over DuckDB 1.0+ SQL and SQLite persistent workspaces, with optional Ollama (llama3.1:8b / qwen2.5:7b) via LangChain, Scikit-Learn/Statsmodels/XGBoost ML modules, ReportLab/OpenPyXL exports, and a React 19 + Vite 8 + Tailwind CSS frontend."
+  },
   {
     id: "proj-skincancer",
     title: "Skin Cancer Detection and Classification System Using CNN-SVM",
