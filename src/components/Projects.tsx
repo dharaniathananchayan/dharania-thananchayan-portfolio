@@ -9,7 +9,7 @@ export const Projects: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [activeModalProject, setActiveModalProject] = useState<ProjectItem | null>(null);
 
-  const categories = ['All', 'AI / ML', 'Full Stack & APIs'];
+  const categories = ['All', 'Agentic AI', 'AI / ML', 'Full Stack & APIs'];
 
   const filteredProjects = selectedCategory === 'All'
     ? projects

@@ -1,7 +1,7 @@
 export interface ProjectItem {
   id: string;
   title: string;
-  category: 'AI / ML' | 'Full Stack & APIs' | 'Data Analytics';
+  category: 'AI / ML' | 'Full Stack & APIs' | 'Agentic AI';
   description: string;
   metric: string;
   metricLabel: string;
@@ -333,7 +333,7 @@ export const projects: ProjectItem[] = [
   {
     id: "proj-atlasbiz",
     title: "AtlasBiz AI – Autonomous Business Intelligence & Decision-Support Platform",
-    category: "AI / ML",
+    category: "Agentic AI",
     description: "Autonomous BI and decision-support platform featuring a LangGraph multi-step analytics agent, DuckDB SQL execution, built-in forecasting and churn ML models, and executive PDF/Excel reporting.",
     metric: "LangGraph BI",
     metricLabel: "DuckDB + ML Suite",
