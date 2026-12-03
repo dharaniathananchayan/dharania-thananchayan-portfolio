@@ -63,13 +63,10 @@ export const Projects: React.FC = () => {
                 {/* Visual Graphic Header */}
                 <ProjectCardGraphic type={project.imageType} />
 
-                {/* Category & Metric Badge */}
+                {/* Category Badge */}
                 <div className="flex items-center justify-between text-xs pt-1">
                   <span className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-neutral-100 text-neutral-700 border border-neutral-200/80">
                     {project.category}
-                  </span>
-                  <span className="font-mono text-[11px] font-bold text-neutral-900 bg-neutral-50 px-2 py-0.5 rounded border border-neutral-200/60">
-                    {project.metric}
                   </span>
                 </div>
 
