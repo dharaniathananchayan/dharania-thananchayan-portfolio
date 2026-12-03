@@ -1,7 +1,6 @@
 import React from 'react';
 import { X, CheckCircle2, Cpu, ArrowUpRight } from 'lucide-react';
 import type { ProjectItem } from '../data/portfolioData';
-import { ProjectCardGraphic } from './ProjectCardGraphic';
 import { GithubIcon } from './SocialIcons';
 
 interface ProjectModalProps {
@@ -40,9 +39,6 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
         {/* Scrollable Content */}
         <div className="p-4 sm:p-6 overflow-y-auto space-y-5 sm:space-y-6">
-          {/* Card Graphic */}
-          <ProjectCardGraphic type={project.imageType} />
-
           {/* Title & Description */}
           <div>
             <h3 className="text-xl sm:text-2xl font-bold text-neutral-950 mb-2">{project.title}</h3>
