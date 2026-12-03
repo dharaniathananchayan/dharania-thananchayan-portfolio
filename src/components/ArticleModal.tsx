@@ -24,7 +24,7 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({ article, onClose }) 
             </span>
             <span className="text-xs text-neutral-500 font-mono flex items-center gap-1">
               <Clock className="w-3 h-3" />
-              {article.readTime} • {article.date}
+              {article.readTime}
             </span>
           </div>
 

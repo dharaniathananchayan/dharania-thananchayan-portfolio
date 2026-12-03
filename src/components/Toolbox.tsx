@@ -7,7 +7,6 @@ interface SkillCardData {
   percentage: number;
   icon: React.ReactNode;
   skills: string[];
-  isNew?: boolean;
 }
 
 export const Toolbox: React.FC = () => {
@@ -30,7 +29,6 @@ export const Toolbox: React.FC = () => {
       title: 'Generative AI, RAG & LLM Engineering',
       percentage: 94,
       icon: <Sparkles className="w-5 h-5 text-[#1b4d3e]" />,
-      isNew: true,
       skills: [
         'RAG (Retrieval-Augmented Generation)',
         'LangChain',
@@ -93,7 +91,6 @@ export const Toolbox: React.FC = () => {
       title: 'Databases & Data Storage',
       percentage: 91,
       icon: <Database className="w-5 h-5 text-[#1b4d3e]" />,
-      isNew: true,
       skills: [
         'MySQL',
         'PostgreSQL',
@@ -122,7 +119,6 @@ export const Toolbox: React.FC = () => {
       title: 'Design and Writing',
       percentage: 90,
       icon: <PenTool className="w-5 h-5 text-[#1b4d3e]" />,
-      isNew: true,
       skills: [
         'Creative Writing',
         'Content Writing',
@@ -160,20 +156,10 @@ export const Toolbox: React.FC = () => {
               className="bg-white rounded-2xl sm:rounded-[24px] border border-neutral-200/90 p-4 sm:p-6 shadow-xs hover:shadow-md hover:border-neutral-300 transition-all duration-200 flex flex-col justify-between"
             >
               <div>
-                {/* Top Row: Icon squircle on left, Badge & Percentage on right */}
+                {/* Top Row: Icon squircle */}
                 <div className="flex items-center justify-between">
                   <div className="w-10 h-10 rounded-2xl bg-[#eaf4ed] flex items-center justify-center shrink-0">
                     {card.icon}
-                  </div>
-                  <div className="flex items-center gap-2">
-                    {card.isNew && (
-                      <span className="text-[10px] font-mono uppercase tracking-wider font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-[#1b4d3e] border border-emerald-200">
-                        New
-                      </span>
-                    )}
-                    <span className="text-xs font-mono font-medium text-neutral-400">
-                      {card.percentage}%
-                    </span>
                   </div>
                 </div>
 

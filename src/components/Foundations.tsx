@@ -64,10 +64,7 @@ export const Foundations: React.FC = () => {
               </div>
 
               {/* Card Footer Link */}
-              <div className="pt-4 mt-4 border-t border-neutral-100 flex items-center justify-between text-xs">
-                <span className="text-[11px] font-mono text-neutral-400">
-                  {art.date}
-                </span>
+              <div className="pt-4 mt-4 border-t border-neutral-100 flex items-center justify-end text-xs">
                 <span className="font-medium text-neutral-900 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                   Read Article <ArrowUpRight className="w-3.5 h-3.5 text-neutral-500" />
                 </span>
