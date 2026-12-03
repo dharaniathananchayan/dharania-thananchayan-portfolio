@@ -246,6 +246,17 @@ export const experiences: ExperienceItem[] = [
 
 export const certifications: CertificationItem[] = [
   {
+    id: "cert-nasscom-aie",
+    title: "Artificial Intelligence Engineer (AIE) — Gold",
+    issuer: "nasscom IT-ITeS SSC & FutureSkills Prime (MeitY)",
+    tag: "Certification",
+    date: "Dec 2026",
+    credentialId: "FSP/2026/12/10552940",
+    credentialUrl: "/certificates/nasscom-ai-engineer-aie.pdf",
+    description: "Achieved Gold Category certification (88%) in the Artificial Intelligence Engineer (AIE) assessment (NSQF Level 5) by IT-ITeS SSC nasscom in collaboration with industry and MeitY (Credential ID: FSP/2026/12/10552940).",
+    skills: ["Artificial Intelligence", "AI Engineering", "NSQF Level 5", "Gold Category", "FutureSkills Prime", "nasscom"]
+  },
+  {
     id: "cert-iabac-ai-expert",
     title: "Certified Artificial Intelligence Expert",
     issuer: "IABAC® (International Association of Business Analytics Certification)",
