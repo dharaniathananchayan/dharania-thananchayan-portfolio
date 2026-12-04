@@ -1,12 +1,15 @@
 import React, { useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, ChevronUp } from 'lucide-react';
 import { projects } from '../data/portfolioData';
 import type { ProjectItem } from '../data/portfolioData';
 import { ProjectCardGraphic } from './ProjectCardGraphic';
 import { ProjectModal } from './ProjectModal';
 
+const INITIAL_VISIBLE_COUNT = 6;
+
 export const Projects: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [showAll, setShowAll] = useState<boolean>(false);
   const [activeModalProject, setActiveModalProject] = useState<ProjectItem | null>(null);
 
   const categories = ['All', 'Agentic AI', 'AI / ML', 'Full Stack & APIs'];
@@ -14,6 +17,17 @@ export const Projects: React.FC = () => {
   const filteredProjects = selectedCategory === 'All'
     ? projects
     : projects.filter((p) => p.category === selectedCategory);
+
+  const hasMoreProjects = filteredProjects.length > INITIAL_VISIBLE_COUNT;
+  const visibleProjects = showAll
+    ? filteredProjects
+    : filteredProjects.slice(0, INITIAL_VISIBLE_COUNT);
+  const remainingCount = filteredProjects.length - INITIAL_VISIBLE_COUNT;
+
+  const handleCategoryChange = (cat: string) => {
+    setSelectedCategory(cat);
+    setShowAll(false);
+  };
 
   return (
     <section id="projects" className="py-16 md:py-24 border-b border-[#e5e5dc]/80 bg-[#f8f8f5]">
@@ -38,7 +52,7 @@ export const Projects: React.FC = () => {
             {categories.map((cat) => (
               <button
                 key={cat}
-                onClick={() => setSelectedCategory(cat)}
+                onClick={() => handleCategoryChange(cat)}
                 className={`text-xs font-medium px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
                   selectedCategory === cat
                     ? 'bg-white text-neutral-950 font-semibold shadow-xs'
@@ -51,9 +65,9 @@ export const Projects: React.FC = () => {
           </div>
         </div>
 
-        {/* 3x2 Project Grid */}
+        {/* Project Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredProjects.map((project) => (
+          {visibleProjects.map((project) => (
             <div
               key={project.id}
               onClick={() => setActiveModalProject(project)}
@@ -120,6 +134,29 @@ export const Projects: React.FC = () => {
             </div>
           ))}
         </div>
+
+        {/* View More / Show Less Toggle */}
+        {hasMoreProjects && (
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAll((prev) => !prev)}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-neutral-300/80 bg-white hover:bg-neutral-100 hover:border-neutral-400 text-xs font-semibold text-neutral-900 shadow-xs transition-all cursor-pointer active:scale-95"
+            >
+              {showAll ? (
+                <>
+                  <span>Show Less</span>
+                  <ChevronUp className="w-4 h-4 text-neutral-600" />
+                </>
+              ) : (
+                <>
+                  <span>View More Projects ({remainingCount})</span>
+                  <ChevronDown className="w-4 h-4 text-neutral-600" />
+                </>
+              )}
+            </button>
+          </div>
+        )}
 
       </div>
 
