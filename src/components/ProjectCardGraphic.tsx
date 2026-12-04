@@ -1,8 +1,8 @@
 import React from 'react';
-import { Layers, Terminal, Activity, Sparkles, FileText, Cpu, GitBranch } from 'lucide-react';
+import { Layers, Terminal, Activity, Sparkles, FileText, Cpu, GitBranch, HeartPulse } from 'lucide-react';
 
 interface GraphicProps {
-  type: 'analytics' | 'terminal' | 'flow' | 'charts' | 'voice' | 'nodes' | 'agent';
+  type: 'analytics' | 'terminal' | 'flow' | 'charts' | 'voice' | 'nodes' | 'agent' | 'clinical';
 }
 
 export const ProjectCardGraphic: React.FC<GraphicProps> = ({ type }) => {
@@ -218,6 +218,41 @@ export const ProjectCardGraphic: React.FC<GraphicProps> = ({ type }) => {
           <div className="flex items-center justify-between text-[10px] font-mono text-neutral-400 pt-1 border-t border-neutral-800">
             <span>Celery + Redis + Alembic</span>
             <span className="text-emerald-400 font-bold">React 19 + Tailwind v4</span>
+          </div>
+        </div>
+      );
+
+    case 'clinical':
+      // MedFusion AI – Multimodal Clinical Decision Support & Medical Assistant
+      return (
+        <div className="w-full h-44 bg-gradient-to-br from-[#071821] via-[#0b222d] to-[#08151d] p-3 rounded-xl border border-neutral-800 flex flex-col justify-between overflow-hidden relative text-white">
+          <div className="flex items-center justify-between text-[11px] font-mono">
+            <span className="flex items-center gap-1.5 text-teal-400">
+              <HeartPulse className="w-3.5 h-3.5" />
+              MedFusion Clinical AI
+            </span>
+            <span className="text-[10px] px-1.5 py-0.5 rounded bg-teal-500/15 text-teal-300 border border-teal-500/30 font-semibold">
+              HIPAA 18-PHI De-ID
+            </span>
+          </div>
+
+          <div className="bg-white/5 backdrop-blur-xs p-2.5 rounded-lg border border-white/10 space-y-2">
+            <div className="flex items-center justify-between text-[10px] font-mono">
+              <span className="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-200 border border-sky-500/30">BiomedCLIP</span>
+              <span className="text-neutral-500">+</span>
+              <span className="px-1.5 py-0.5 rounded bg-teal-500/20 text-teal-200 border border-teal-500/30">Clinical NER</span>
+              <span className="text-neutral-500">&rarr;</span>
+              <span className="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-200 border border-rose-500/30">Triage</span>
+            </div>
+            <div className="flex items-center justify-between text-[10px] text-neutral-300 font-mono">
+              <span>DICOM / CLAHE &bull; SNOMED-CT</span>
+              <span className="text-emerald-400 font-semibold">Qwen2.5 + BioMistral</span>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between text-[10px] font-mono text-neutral-400 pt-1 border-t border-neutral-800">
+            <span>Evidence-Grounded Guidance</span>
+            <span className="text-teal-400 font-bold">FastAPI + Docker</span>
           </div>
         </div>
       );

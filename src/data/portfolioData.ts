@@ -8,7 +8,7 @@ export interface ProjectItem {
   tech: string[];
   githubUrl: string;
   liveUrl?: string;
-  imageType: 'analytics' | 'terminal' | 'flow' | 'charts' | 'voice' | 'nodes' | 'agent';
+  imageType: 'analytics' | 'terminal' | 'flow' | 'charts' | 'voice' | 'nodes' | 'agent' | 'clinical';
   highlights: string[];
   architecture: string;
 }
@@ -341,6 +341,42 @@ export const certifications: CertificationItem[] = [
 ];
 
 export const projects: ProjectItem[] = [
+  {
+    id: "proj-medfusion",
+    title: "MedFusion AI – Multimodal Clinical Decision Support & Medical Assistant",
+    category: "AI / ML",
+    description: "Multimodal clinical decision-support and medical assistant fusing BiomedCLIP medical imaging analysis with open-weight Hugging Face LLMs, 18-category HIPAA PHI de-identification, clinical NER, and dynamic acuity triage.",
+    metric: "BiomedCLIP + LLM",
+    metricLabel: "HIPAA De-ID & Triage",
+    tech: [
+      "Python 3.10+",
+      "FastAPI",
+      "BiomedCLIP",
+      "LangChain",
+      "Qwen2.5-1.5B-Instruct",
+      "BioMistral-7B",
+      "Sentence-Transformers",
+      "PyDICOM",
+      "OpenCV (CLAHE)",
+      "SNOMED-CT / RadLex / ICD-10 NER",
+      "Pydantic v2",
+      "Uvicorn",
+      "HTML5 / CSS3 / Vanilla JS",
+      "Streamlit",
+      "Docker",
+      "unittest"
+    ],
+    githubUrl: "https://github.com/dharaniathananchayan/medfusion",
+    liveUrl: "https://medfusion-ounq.onrender.com/",
+    imageType: "clinical",
+    highlights: [
+      "Cross-Modal Imaging & Open-Source LLM Fusion: Preprocesses DICOM/X-ray images with PyDICOM and OpenCV CLAHE, scores anomalies zero-shot via Microsoft BiomedCLIP (open-clip-torch), and fuses visual findings with EHR notes through LangChain and open-weight Hugging Face LLMs (Qwen2.5-1.5B-Instruct, BioMistral-7B).",
+      "HIPAA De-Identification & Clinical NER: Redacts all 18 HIPAA Safe Harbor PHI categories across clinical text and DICOM headers while extracting SNOMED-CT, RadLex, and ICD-10 entities plus vital-sign acuity alerts (SpO₂, HR, BP, Temp, RR).",
+      "Clinical Assistant UI & Dynamic Triage: Delivers a light-mode consultation interface with drag-and-drop image/EHR uploads, sample patient cases, expandable evidence citations, EMERGENT/URGENT/ROUTINE triage guidance, and adaptive follow-up question chips.",
+      "Infrastructure & Automated Benchmarks: Engineered with FastAPI, Uvicorn, Pydantic v2, an optional Streamlit dashboard, Render-ready Docker containerization, a unittest test suite, and automated De-ID & triage benchmarks."
+    ],
+    architecture: "FastAPI (Python 3.10+, Uvicorn, Pydantic v2) backend integrating PyDICOM and OpenCV CLAHE imaging preprocessing, Microsoft BiomedCLIP (open-clip-torch) zero-shot anomaly scoring, 18-category HIPAA Safe Harbor PHI de-identification, SNOMED-CT/RadLex/ICD-10 clinical NER, and LangChain with Hugging Face LLMs (Qwen2.5-1.5B-Instruct, BioMistral-7B) and Sentence-Transformers, served via a light-mode HTML5/CSS3/Vanilla JS clinical UI, optional Streamlit dashboard, and Render-ready Docker deployment."
+  },
   {
     id: "proj-atlasbiz",
     title: "AtlasBiz AI – Autonomous Business Intelligence & Decision-Support Platform",
